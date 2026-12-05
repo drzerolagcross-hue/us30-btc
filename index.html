@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<!-- saved from url=(0052)file:///C:/Users/Waleed/Desktop/Waleed%20Trader.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FP Markets Live Charts (30m) — US30 &amp; BTC 6-Table Strategy + Pop-Up Trade Alerts</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: #0b0e14;
+      color: #e6edf3;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    body.light-mode {
+      background-color: #f4f6f9;
+      color: #111827;
+    }
+
+    .container {
+      max-width: 1520px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 14px 18px;
+      background: #131822;
+      border: 1px solid #232b3b;
+      border-radius: 10px;
+    }
+
+    body.light-mode .header {
+      background: #ffffff;
+      border-color: #d1d5db;
+    }
+
+    .title-group h1 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    .title-group p {
+      font-size: 0.84rem;
+      color: #8b949e;
+      margin-top: 3px;
+    }
+
+    body.light-mode .title-group p {
+      color: #4b5563;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-pill {
+      background: rgba(63, 185, 80, 0.14);
+      color: #3fb950;
+      border: 1px solid rgba(63, 185, 80, 0.35);
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .tf-pill {
+      background: rgba(56, 139, 253, 0.15);
+      color: #58a6ff;
+      border: 1px solid rgba(56, 139, 253, 0.35);
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .live-pill {
+      background: rgba(63, 185, 80, 0.14);
+      color: #3fb950;
+      border: 1px solid rgba(63, 185, 80, 0.35);
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    button {
+      background: #1b2230;
+      color: #e6edf3;
+      border: 1px solid #2e384d;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    body.light-mode button {
+      background: #f9fafb;
+      color: #111827;
+      border-color: #d1d5db;
+    }
+
+    button:hover {
+      background: #232c3e;
+    }
+
+    body.light-mode button:hover {
+      background: #e5e7eb;
+    }
+
+    button.btn-confirm-yes {
+      background: rgba(63, 185, 80, 0.18);
+      color: #3fb950;
+      border-color: rgba(63, 185, 80, 0.45);
+      font-weight: 700;
+    }
+
+    button.btn-confirm-no {
+      background: rgba(248, 81, 73, 0.16);
+      color: #f85149;
+      border-color: rgba(248, 81, 73, 0.45);
+      font-weight: 700;
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 18px;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+
+    .tables-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .chart-card, .panel-card {
+      background: #131822;
+      border: 1px solid #232b3b;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.light-mode .chart-card, body.light-mode .panel-card {
+      background: #ffffff;
+      border-color: #d1d5db;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 16px;
+      background: #171d29;
+      border-bottom: 1px solid #232b3b;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    body.light-mode .card-header {
+      background: #f9fafb;
+      border-bottom-color: #e5e7eb;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .badge-info {
+      background: rgba(56, 139, 253, 0.15);
+      color: #58a6ff;
+      border: 1px solid rgba(56, 139, 253, 0.35);
+    }
+
+    .badge-notrade {
+      background: rgba(210, 153, 34, 0.16);
+      color: #e3b341;
+      border: 1px solid rgba(210, 153, 34, 0.4);
+    }
+
+    .badge-trade {
+      background: rgba(63, 185, 80, 0.18);
+      color: #3fb950;
+      border: 1px solid rgba(63, 185, 80, 0.45);
+    }
+
+    .badge-trust {
+      background: rgba(163, 113, 247, 0.16);
+      color: #bc8cff;
+      border: 1px solid rgba(163, 113, 247, 0.4);
+    }
+
+    .chart-wrapper {
+      height: 460px;
+      width: 100%;
+    }
+
+    .panel-body {
+      padding: 14px 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid #232b3b;
+      vertical-align: top;
+    }
+
+    body.light-mode th, body.light-mode td {
+      border-bottom-color: #e5e7eb;
+    }
+
+    th {
+      color: #8b949e;
+      font-weight: 600;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    body.light-mode th {
+      color: #4b5563;
+    }
+
+    .entry-text {
+      color: #58a6ff;
+      font-weight: 700;
+    }
+
+    body.light-mode .entry-text {
+      color: #1d4ed8;
+    }
+
+    .sl-text {
+      color: #f85149;
+      font-weight: 700;
+    }
+
+    .tp-text {
+      color: #3fb950;
+      font-weight: 700;
+    }
+
+    .trust-score {
+      color: #e3b341;
+      font-weight: 700;
+    }
+
+    body.light-mode .trust-score {
+      color: #b45309;
+    }
+
+    .trust-bar-wrap {
+      width: 100%;
+      height: 7px;
+      background: #232b3b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+
+    body.light-mode .trust-bar-wrap {
+      background: #e5e7eb;
+    }
+
+    .trust-bar-fill {
+      height: 100%;
+      background: #e3b341;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .confirm-box {
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(210, 153, 34, 0.08);
+      border: 1px solid rgba(210, 153, 34, 0.28);
+    }
+
+    body.light-mode .confirm-box {
+      background: rgba(217, 119, 6, 0.06);
+      border-color: rgba(217, 119, 6, 0.28);
+    }
+
+    .confirm-options {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .opt-no {
+      color: #f85149;
+    }
+
+    body.light-mode .opt-no {
+      color: #b91c1c;
+    }
+
+    .opt-yes {
+      color: #3fb950;
+    }
+
+    body.light-mode .opt-yes {
+      color: #15803d;
+    }
+
+    .confirm-note {
+      font-size: 0.78rem;
+      line-height: 1.4;
+      color: #c9d1d9;
+    }
+
+    body.light-mode .confirm-note {
+      color: #374151;
+    }
+
+    /* Pop-up Modal & Toast Styles */
+    .toast-stack {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9990;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 390px;
+    }
+
+    .toast-card {
+      background: #171d29;
+      border: 1px solid rgba(63, 185, 80, 0.55);
+      border-left: 4px solid #3fb950;
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      font-size: 0.82rem;
+    }
+
+    body.light-mode .toast-card {
+      background: #ffffff;
+      color: #111827;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+    }
+
+    .toast-title {
+      font-weight: 700;
+      color: #3fb950;
+      margin-bottom: 4px;
+    }
+
+    .popup-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+
+    .popup-backdrop.show {
+      display: flex;
+    }
+
+    .popup-modal {
+      width: 100%;
+      max-width: 470px;
+      background: #131822;
+      border: 1px solid #2e384d;
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    body.light-mode .popup-modal {
+      background: #ffffff;
+      border-color: #d1d5db;
+      color: #111827;
+    }
+
+    .popup-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .popup-header h2 {
+      font-size: 1.02rem;
+      color: #3fb950;
+    }
+
+    .popup-body {
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .popup-levels {
+      background: #171d29;
+      border: 1px solid #232b3b;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin: 10px 0;
+      font-size: 0.82rem;
+    }
+
+    body.light-mode .popup-levels {
+      background: #f9fafb;
+      border-color: #e5e7eb;
+    }
+
+    .popup-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    a {
+      color: #58a6ff;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    body.light-mode a {
+      color: #1d4ed8;
+    }
+
+    .disclaimer {
+      margin-top: 12px;
+      font-size: 0.76rem;
+      color: #8b949e;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="toast-stack" id="toast-stack"></div>
+
+  <div class="popup-backdrop" id="trade-popup" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+    <div class="popup-modal">
+      <div class="popup-header">
+        <h2 id="popup-title">TRADE SIGNAL CONFIRMED (30m)</h2>
+        <span class="badge badge-trade" id="popup-badge">ACTIVE TRADE</span>
+      </div>
+      <div class="popup-body" id="popup-body">
+        A 30m strategy setup has been confirmed as <strong>YES</strong>.
+      </div>
+      <div class="popup-actions">
+        <button id="popup-dismiss" type="button">Dismiss Pop-Up</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="header">
+      <div class="title-group">
+        <h1>Waleed Omar — FP Markets US30 &amp; BTC (6-Table 30m Strategy Shell)</h1>
+        <p>Contact: +972 51-588-0928 • 5s real-time calc + Yes/No confirmation + Pop-up notification when a trade is confirmed (30m only)</p>
+      </div>
+      <div class="controls">
+        <span class="tf-pill">Timeframe: 30m Only</span>
+        <span class="live-pill" id="live-status">5s Calc Engine: Active • Last Sync: 11:15:06</span>
+        <span class="brand-pill">Waleed Omar • +972 51-588-0928</span>
+        <button id="notif-perm-btn" type="button">Enable Browser Alert</button>
+        <button id="refresh-now" type="button">Refresh Now</button>
+        <button id="pause-toggle" type="button">Pause 5s</button>
+        <button id="theme-toggle" type="button">Toggle Light/Dark</button>
+      </div>
+    </header>
+
+    <main class="charts-grid">
+      <section class="chart-card">
+        <div class="card-header">
+          <span>US30 (Dow Jones) • 30m</span>
+          <span class="badge badge-info">FPMARKETS:US30 • 30m</span>
+        </div>
+        <div id="tv_us30_container" class="chart-wrapper"><div id="tradingview_02a96-wrapper" style="position: relative; box-sizing: content-box; font-family: -apple-system, BlinkMacSystemFont, &quot;Trebuchet MS&quot;, Roboto, Ubuntu, sans-serif; margin: 0px auto !important; padding: 0px !important; width: 100%; height: 100%;"><iframe title="advanced chart TradingView widget" lang="en" id="tradingview_02a96" frameborder="0" allowtransparency="true" scrolling="no" allowfullscreen="true" src="./index_files/saved_resource.html" style="width: 100%; height: 100%; margin: 0px !important; padding: 0px !important;"></iframe></div></div>
+      </section>
+
+      <section class="chart-card">
+        <div class="card-header">
+          <span>Bitcoin (BTC) • 30m</span>
+          <span class="badge badge-info">BINANCE:BTCUSDT • 30m</span>
+        </div>
+        <div id="tv_btc_container" class="chart-wrapper"><div id="tradingview_ea8cb-wrapper" style="position: relative; box-sizing: content-box; font-family: -apple-system, BlinkMacSystemFont, &quot;Trebuchet MS&quot;, Roboto, Ubuntu, sans-serif; margin: 0px auto !important; padding: 0px !important; width: 100%; height: 100%;"><iframe title="advanced chart TradingView widget" lang="en" id="tradingview_ea8cb" frameborder="0" allowtransparency="true" scrolling="no" allowfullscreen="true" src="./index_files/saved_resource(1).html" style="width: 100%; height: 100%; margin: 0px !important; padding: 0px !important;"></iframe></div></div>
+      </section>
+    </main>
+
+    <div class="tables-grid">
+      <!-- Table 1 -->
+      <section class="panel-card" data-table-id="t1">
+        <div class="card-header">
+          <span>Table 1: US30 Enhanced Liquidity Sweep Plan (30m)</span>
+          <span class="badge badge-notrade" id="t1-badge">CONFIRMED: NO • TRUST: 45 / 100</span>
+        </div>
+        <div class="panel-body">
+          <table>
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>US30 30m Enhanced Sweep Setup</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Strategy &amp; TF</strong></td>
+                <td>Enhanced 30m Liquidity Sweep &amp; Reclaim (no kill zones, no order blocks)</td>
+              </tr>
+              <tr>
+                <td><strong>Confirmation (Yes / No)</strong></td>
+                <td>
+                  <div class="confirm-box">
+                    <div class="confirm-options">
+                      <span class="opt-no" id="t1-status-text">☑ NO (Current)</span>
+                      <button type="button" class="btn-confirm-yes" onclick="setConfirmation('t1', true)">Confirm YES (Pop-Up)</button>
+                      <button type="button" class="btn-confirm-no" onclick="setConfirmation('t1', false)">Set NO</button>
+                    </div>
+                    <div class="confirm-note" id="t1-confirm-note"><strong>YES requires:</strong> 30m sweep + 30m candle-close reclaim inside range during active US30 session. Currently <strong>NO</strong> (Saturday market closed; reclaim unconfirmed).</div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Decision</strong></td>
+                <td id="t1-decision"><strong>NO TRADE</strong> (awaiting 30m confirmation trigger)</td>
+              </tr>
+              <tr>
+                <td><strong>Live 5s Calc Telemetry</strong></td>
+                <td id="t1-telemetry">Feed Ref: 50,759.66 • Dist to Entry: +0.34 • Risk (1R): 200.00 • R:R (TP1/TP2/TP3): 1.00 / 1.50 / 2.50</td>
+              </tr>
+              <tr>
+                <td><strong>Trade Trust Scale</strong></td>
+                <td>
+                  <span class="trust-score" id="t1-trust-label">45 / 100 — Low Trust (Enhanced Plan)</span>: <span id="t1-trust-reason">Reference levels use Friday Dec 4 close/range (50,759.66) with equity market closed on Saturday, Dec 5 and live 30m reclaim unconfirmed.</span>
+                  <div class="trust-bar-wrap"><div class="trust-bar-fill" id="t1-trust-bar" style="width: 45%;"></div></div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Entry Price (30m)</strong></td>
+                <td><span class="entry-text" id="t1-entry">50,760.00</span></td>
+              </tr>
+              <tr>
+                <td><strong>SL (30m + Buffer)</strong></td>
+                <td><span class="sl-text" id="t1-sl">50,560.00</span> (200.00-pt risk)</td>
+              </tr>
+              <tr>
+                <td><strong>TP1 (1.0R • 30m)</strong></td>
+                <td><span class="tp-text" id="t1-tp1">50,960.00</span> (move SL to breakeven on 30m close)</td>
+              </tr>
+              <tr>
+                <td><strong>TP2 (1.5R Liquidity • 30m)</strong></td>
+                <td><span class="tp-text" id="t1-tp2">51,060.00</span></td>
+              </tr>
+              <tr>
+                <td><strong>TP3 (2.5R • 30m)</strong></td>
+                <td><span class="tp-text" id="t1-tp3">51,260.00</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Table 2 -->
+      <section class="panel-card" data-table-id="t2">
+        <div class="card-header">
+          <span>Table 2: BTC Enhanced Liquidity Sweep Plan (30m)</span>
+          <span class="badge badge-notrade" id="t2-badge">CONFIRMED: NO • TRUST: 43 / 100</span>
+        </div>
+        <div class="panel-body">
+          <table>
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>BTC 30m Enhanced Sweep Setup</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Strategy &amp; TF</strong></td>
+                <td>Enhanced 30m Liquidity Sweep &amp; Reclaim (no kill zones, no order blocks)</td>
+              </tr>
+              <tr>
+                <td><strong>Confirmation (Yes / No)</strong></td>
+                <td>
+                  <div class="confirm-box">
+                    <div class="confirm-options">
+                      <span class="opt-no" id="t2-status-text">☑ NO (Current)</span>
+                      <button type="button" class="btn-confirm-yes" onclick="setConfirmation('t2', true)">Confirm YES (Pop-Up)</button>
+                      <button type="button" class="btn-confirm-no" onclick="setConfirmation('t2', false)">Set NO</button>
+                    </div>
+                    <div class="confirm-note" id="t2-confirm-note"><strong>YES requires:</strong> 30m sweep below recent low + 30m candle-close reclaim above swept low near entry. Currently <strong>NO</strong> (no fresh 30m sweep/reclaim confirmed).</div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Decision</strong></td>
+                <td id="t2-decision"><strong>NO TRADE</strong> (awaiting 30m confirmation trigger)</td>
+              </tr>
+              <tr>
+                <td><strong>Live 5s Calc Telemetry</strong></td>
+                <td id="t2-telemetry">Spot BTC: $45,043.4 • Dist to Entry: -1,043.3 • Risk (1R): 2,500.0 • R:R (TP1/TP2/TP3): 1.00 / 1.50 / 2.50</td>
+              </tr>
+              <tr>
+                <td><strong>Trade Trust Scale</strong></td>
+                <td>
+                  <span class="trust-score" id="t2-trust-label">43 / 100 — Low Trust (Enhanced Plan)</span>: <span id="t2-trust-reason">Sequential 1.0R / 1.5R / 2.5R target ladder improves structure, but live 30m sweep/reclaim is unconfirmed amid high BTC volatility.</span>
+                  <div class="trust-bar-wrap"><div class="trust-bar-fill" id="t2-trust-bar" style="width: 43%;"></div></div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Entry Price (30m)</strong></td>
+                <td><span class="entry-text" id="t2-entry">44,000.0</span></td>
+              </tr>
+              <tr>
+                <td><strong>SL (30m + Buffer)</strong></td>
+                <td><span class="sl-text" id="t2-sl">41,500.0</span> (2,500.0-pt risk)</td>
+              </tr>
+              <tr>
+                <td><strong>TP1 (1.0R • 30m)</strong></td>
+                <td><span class="tp-text" id="t2-tp1">46,500.0</span> (move SL to breakeven on 30m close)</td>
+              </tr>
+              <tr>
+                <td><strong>TP2 (1.5R Liquidity • 30m)</strong></td>
+                <td><span class="tp-text" id="t2-tp2">47,750.0</span></td>
+              </tr>
+              <tr>
+                <td><strong>TP3 (2.5R • 30m)</strong></td>
+                <td><span class="tp-text" id="t2-tp3">50,250.0</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Table 3 -->
+      <section class="panel-card" data-table-id="t3">
+        <div class="card-header">
+          <span>Table 3: US30 Enhanced Zero-Lag + Support &amp; Demand (30m)</span>
+          <span class="badge badge-notrade" id="t3-badge">CONFIRMED: NO • TRUST: 46 / 100</span>
+        </div>
+        <div class="panel-body">
+          <table>
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>US30 30m Enhanced Zero-Lag + Support/Demand</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Strategy &amp; TF</strong></td>
+                <td>Enhanced 30m Zero-Lag MA (ZLEMA/ZLMA) + Support &amp; Demand</td>
+              </tr>
+              <tr>
+                <td><strong>Confirmation (Yes / No)</strong></td>
+                <td>
+                  <div class="confirm-box">
+                    <div class="confirm-options">
+                      <span class="opt-no" id="t3-status-text">☑ NO (Current)</span>
+                      <button type="button" class="btn-confirm-yes" onclick="setConfirmation('t3', true)">Confirm YES (Pop-Up)</button>
+                      <button type="button" class="btn-confirm-no" onclick="setConfirmation('t3', false)">Set NO</button>
+                    </div>
+                    <div class="confirm-note" id="t3-confirm-note"><strong>YES requires:</strong> 30m demand/support reaction + 30m candle close above rising Zero-Lag MA. Currently <strong>NO</strong> (market closed Saturday; live slope unconfirmed).</div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Decision</strong></td>
+                <td id="t3-decision"><strong>NO TRADE</strong> (awaiting 30m confirmation trigger)</td>
+              </tr>
+              <tr>
+                <td><strong>Live 5s Calc Telemetry</strong></td>
+                <td id="t3-telemetry">Feed Ref: 50,759.66 • Dist to Entry: +0.34 • Risk (1R): 200.00 • R:R (TP1/TP2/TP3): 1.00 / 1.50 / 2.50</td>
+              </tr>
+              <tr>
+                <td><strong>Trade Trust Scale</strong></td>
+                <td>
+                  <span class="trust-score" id="t3-trust-label">46 / 100 — Low Trust (Enhanced Plan)</span>: <span id="t3-trust-reason">Slope + demand zone confluence reduces ZLEMA chop, but Saturday market closure prevents live 30m confirmation.</span>
+                  <div class="trust-bar-wrap"><div class="trust-bar-fill" id="t3-trust-bar" style="width: 46%;"></div></div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Entry Price (30m)</strong></td>
+                <td><span class="entry-text" id="t3-entry">50,760.00</span></td>
+              </tr>
+              <tr>
+                <td><strong>SL (30m Below Demand)</strong></td>
+                <td><span class="sl-text" id="t3-sl">50,560.00</span> (200.00-pt risk)</td>
+              </tr>
+              <tr>
+                <td><strong>TP1 (1.0R • 30m)</strong></td>
+                <td><span class="tp-text" id="t3-tp1">50,960.00</span> (move SL to breakeven on 30m close)</td>
+              </tr>
+              <tr>
+                <td><strong>TP2 (1.5R Supply • 30m)</strong></td>
+                <td><span class="tp-text" id="t3-tp2">51,060.00</span></td>
+              </tr>
+              <tr>
+                <td><strong>TP3 (2.5R • 30m)</strong></td>
+                <td><span class="tp-text" id="t3-tp3">51,260.00</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Table 4 -->
+      <section class="panel-card" data-table-id="t4">
+        <div class="card-header">
+          <span>Table 4: BTC Enhanced Zero-Lag + Support &amp; Demand (30m)</span>
+          <span class="badge badge-notrade" id="t4-badge">CONFIRMED: NO • TRUST: 42 / 100</span>
+        </div>
+        <div class="panel-body">
+          <table>
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>BTC 30m Enhanced Zero-Lag + Support/Demand</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Strategy &amp; TF</strong></td>
+                <td>Enhanced 30m Zero-Lag MA (ZLEMA/ZLMA) + Support &amp; Demand</td>
+              </tr>
+              <tr>
+                <td><strong>Confirmation (Yes / No)</strong></td>
+                <td>
+                  <div class="confirm-box">
+                    <div class="confirm-options">
+                      <span class="opt-no" id="t4-status-text">☑ NO (Current)</span>
+                      <button type="button" class="btn-confirm-yes" onclick="setConfirmation('t4', true)">Confirm YES (Pop-Up)</button>
+                      <button type="button" class="btn-confirm-no" onclick="setConfirmation('t4', false)">Set NO</button>
+                    </div>
+                    <div class="confirm-note" id="t4-confirm-note"><strong>YES requires:</strong> 30m demand zone reaction + 30m candle close above rising Zero-Lag MA. Currently <strong>NO</strong> (awaiting 30m demand retest &amp; MA slope alignment).</div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Decision</strong></td>
+                <td id="t4-decision"><strong>NO TRADE</strong> (awaiting 30m confirmation trigger)</td>
+              </tr>
+              <tr>
+                <td><strong>Live 5s Calc Telemetry</strong></td>
+                <td id="t4-telemetry">Spot BTC: $45,043.4 • Dist to Entry: -1,043.3 • Risk (1R): 2,500.0 • R:R (TP1/TP2/TP3): 1.00 / 1.50 / 2.50</td>
+              </tr>
+              <tr>
+                <td><strong>Trade Trust Scale</strong></td>
+                <td>
+                  <span class="trust-score" id="t4-trust-label">42 / 100 — Low Trust (Enhanced Plan)</span>: <span id="t4-trust-reason">Sequential 1.0R / 1.5R / 2.5R targets and MA-slope filter improve structure, but live 30m trigger is unconfirmed amid high volatility.</span>
+                  <div class="trust-bar-wrap"><div class="trust-bar-fill" id="t4-trust-bar" style="width: 42%;"></div></div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Entry Price (30m)</strong></td>
+                <td><span class="entry-text" id="t4-entry">44,000.0</span></td>
+              </tr>
+              <tr>
+                <td><strong>SL (30m Below Demand)</strong></td>
+                <td><span class="sl-text" id="t4-sl">41,500.0</span> (2,500.0-pt risk)</td>
+              </tr>
+              <tr>
+                <td><strong>TP1 (1.0R • 30m)</strong></td>
+                <td><span class="tp-text" id="t4-tp1">46,500.0</span> (move SL to breakeven on 30m close)</td>
+              </tr>
+              <tr>
+                <td><strong>TP2 (1.5R Supply • 30m)</strong></td>
+                <td><span class="tp-text" id="t4-tp2">47,750.0</span></td>
+              </tr>
+              <tr>
+                <td><strong>TP3 (2.5R • 30m)</strong></td>
+                <td><span class="tp-text" id="t4-tp3">50,250.0</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Table 5 -->
+      <section class="panel-card" data-table-id="t5">
+        <div class="card-header">
+          <span>Table 5: US30 VWAP Reclaim &amp; Pullback Plan (30m)</span>
+          <span class="badge badge-notrade" id="t5-badge">CONFIRMED: NO • TRUST: 44 / 100</span>
+        </div>
+        <div class="panel-body">
+          <table>
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>US30 30m VWAP Setup</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Strategy &amp; TF</strong></td>
+                <td>VWAP Reclaim &amp; Pullback Continuation • <strong>30m only</strong> (no kill zones, no order blocks)</td>
+              </tr>
+              <tr>
+                <td><strong>Confirmation (Yes / No)</strong></td>
+                <td>
+                  <div class="confirm-box">
+                    <div class="confirm-options">
+                      <span class="opt-no" id="t5-status-text">☑ NO (Current)</span>
+                      <button type="button" class="btn-confirm-yes" onclick="setConfirmation('t5', true)">Confirm YES (Pop-Up)</button>
+                      <button type="button" class="btn-confirm-no" onclick="setConfirmation('t5', false)">Set NO</button>
+                    </div>
+                    <div class="confirm-note" id="t5-confirm-note"><strong>YES requires:</strong> 30m candle close back above VWAP + controlled 30m pullback holding VWAP. Currently <strong>NO</strong> (US30 closed Saturday; no live 30m VWAP pullback).</div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Decision</strong></td>
+                <td id="t5-decision"><strong>NO TRADE</strong> (awaiting 30m confirmation trigger)</td>
+              </tr>
+              <tr>
+                <td><strong>Live 5s Calc Telemetry</strong></td>
+                <td id="t5-telemetry">Feed Ref: 50,759.66 • Dist to Entry: +0.34 • Risk (1R): 200.00 • R:R (TP1/TP2/TP3): 1.00 / 1.50 / 2.50</td>
+              </tr>
+              <tr>
+                <td><strong>Trade Trust Scale</strong></td>
+                <td>
+                  <span class="trust-score" id="t5-trust-label">44 / 100 — Low Trust (Enhanced Plan)</span>: <span id="t5-trust-reason">VWAP anchors dynamically to live session volume/price, and US30 is closed on Saturday, Dec 5 with prior close at 50,759.66.</span>
+                  <div class="trust-bar-wrap"><div class="trust-bar-fill" id="t5-trust-bar" style="width: 44%;"></div></div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Entry Price (30m)</strong></td>
+                <td><span class="entry-text" id="t5-entry">50,760.00</span> (30m VWAP reclaim/pullback reference)</td>
+              </tr>
+              <tr>
+                <td><strong>SL (30m Below VWAP/Support)</strong></td>
+                <td><span class="sl-text" id="t5-sl">50,560.00</span> (200.00-pt risk)</td>
+              </tr>
+              <tr>
+                <td><strong>TP1 (1.0R • 30m)</strong></td>
+                <td><span class="tp-text" id="t5-tp1">50,960.00</span> (move SL to breakeven on 30m close)</td>
+              </tr>
+              <tr>
+                <td><strong>TP2 (1.5R Upper Band • 30m)</strong></td>
+                <td><span class="tp-text" id="t5-tp2">51,060.00</span></td>
+              </tr>
+              <tr>
+                <td><strong>TP3 (2.5R • 30m)</strong></td>
+                <td><span class="tp-text" id="t5-tp3">51,260.00</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Table 6 -->
+      <section class="panel-card" data-table-id="t6">
+        <div class="card-header">
+          <span>Table 6: BTC VWAP Reclaim &amp; Pullback Plan (30m)</span>
+          <span class="badge badge-notrade" id="t6-badge">CONFIRMED: NO • TRUST: 44 / 100</span>
+        </div>
+        <div class="panel-body">
+          <table>
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>BTC 30m VWAP Setup</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Strategy &amp; TF</strong></td>
+                <td>VWAP Reclaim &amp; Pullback Continuation • <strong>30m only</strong> (no kill zones, no order blocks)</td>
+              </tr>
+              <tr>
+                <td><strong>Confirmation (Yes / No)</strong></td>
+                <td>
+                  <div class="confirm-box">
+                    <div class="confirm-options">
+                      <span class="opt-no" id="t6-status-text">☑ NO (Current)</span>
+                      <button type="button" class="btn-confirm-yes" onclick="setConfirmation('t6', true)">Confirm YES (Pop-Up)</button>
+                      <button type="button" class="btn-confirm-no" onclick="setConfirmation('t6', false)">Set NO</button>
+                    </div>
+                    <div class="confirm-note" id="t6-confirm-note"><strong>YES requires:</strong> 30m candle close back above VWAP + 30m pullback holding VWAP without breakdown. Currently <strong>NO</strong> (no confirmed 30m VWAP pullback trigger).</div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Decision</strong></td>
+                <td id="t6-decision"><strong>NO TRADE</strong> (awaiting 30m confirmation trigger)</td>
+              </tr>
+              <tr>
+                <td><strong>Live 5s Calc Telemetry</strong></td>
+                <td id="t6-telemetry">Spot BTC: $45,043.4 • Dist to Entry: -1,043.3 • Risk (1R): 2,500.0 • R:R (TP1/TP2/TP3): 1.00 / 1.50 / 2.50</td>
+              </tr>
+              <tr>
+                <td><strong>Trade Trust Scale</strong></td>
+                <td>
+                  <span class="trust-score" id="t6-trust-label">44 / 100 — Low Trust (Enhanced Plan)</span>: <span id="t6-trust-reason">24/7 BTC volume feeds continuous VWAP calculation on Dec 5, but 44,000.0 entry sits below recent ~$44,623 spot without a confirmed 30m VWAP pullback trigger.</span>
+                  <div class="trust-bar-wrap"><div class="trust-bar-fill" id="t6-trust-bar" style="width: 44%;"></div></div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Entry Price (30m)</strong></td>
+                <td><span class="entry-text" id="t6-entry">44,000.0</span></td>
+              </tr>
+              <tr>
+                <td><strong>SL (30m Below VWAP/Support)</strong></td>
+                <td><span class="sl-text" id="t6-sl">41,500.0</span> (2,500.0-pt risk)</td>
+              </tr>
+              <tr>
+                <td><strong>TP1 (1.0R • 30m)</strong></td>
+                <td><span class="tp-text" id="t6-tp1">46,500.0</span> (move SL to breakeven on 30m close)</td>
+              </tr>
+              <tr>
+                <td><strong>TP2 (1.5R Upper Band • 30m)</strong></td>
+                <td><span class="tp-text" id="t6-tp2">47,750.0</span></td>
+              </tr>
+              <tr>
+                <td><strong>TP3 (2.5R • 30m)</strong></td>
+                <td><span class="tp-text" id="t6-tp3">50,250.0</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel-card" style="margin-bottom: 20px;">
+      <div class="card-header">
+        <span>Trade Trust Scale Methodology (0–100 Calculation Reliability)</span>
+        <span class="badge badge-trust">0–29 Very Low • 30–49 Low • 50–74 Moderate • 75–100 High</span>
+      </div>
+      <div class="panel-body">
+        <table>
+          <thead>
+            <tr>
+              <th>Trust Score Band</th>
+              <th>Rating</th>
+              <th>What It Means for These 30m Calculations</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>75–100</strong></td>
+              <td>High Trust</td>
+              <td>Live active 30m price feed at/near entry, fresh 30m sweep/reclaim, ZLEMA + demand, or VWAP pullback signal confirmed on chart, and clean R:R alignment.</td>
+            </tr>
+            <tr>
+              <td><strong>50–74</strong></td>
+              <td>Moderate Trust</td>
+              <td>Active market session with partial confluence, but price is away from entry or awaiting final 30m candle close confirmation.</td>
+            </tr>
+            <tr>
+              <td><strong>30–49</strong></td>
+              <td>Low Trust (Current)</td>
+              <td>Pre-set reference/placeholder levels used while awaiting live 30m confirmation, or market closed/high-volatility whipsaw conditions present.</td>
+            </tr>
+            <tr>
+              <td><strong>0–29</strong></td>
+              <td>Very Low Trust</td>
+              <td>Stale reference data, unverified/missing price levels, or invalid/inverted risk-reward parameters—do not execute.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel-card">
+      <div class="card-header">
+        <span>Market News (Trusted Sources • Dec 4–5, 2026)</span>
+        <span class="badge badge-info">US30 &amp; BTC</span>
+      </div>
+      <div class="panel-body">
+        <table>
+          <thead>
+            <tr>
+              <th>Asset</th>
+              <th>Date</th>
+              <th>Headline &amp; Market Summary</th>
+              <th>Trusted Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>US30 (Dow)</strong></td>
+              <td>Dec 4, 2026</td>
+              <td>Dow Jones closed at 50,759.66 on Investing.com (-0.78%, range 50,641.45–51,356.96) and 50,728.25 on FXNX (-0.84%, range 50,619.55–51,395.57) after pulling back from multi-session gains, with support near 50,607.11 and resistance near 51,013.14–51,419.16.</td>
+              <td><a href="https://www.investing.com/indices/us-30-historical-data" target="_blank" rel="noopener noreferrer">Investing.com</a> / <a href="https://fxnx.com/en/analysis/us30-2026-12-04" target="_blank" rel="noopener noreferrer">FXNX</a></td>
+            </tr>
+            <tr>
+              <td><strong>BTC</strong></td>
+              <td>Dec 4–5, 2026</td>
+              <td>Bitcoin saw sharp volatility in early December—pulling back from around $51,316.22 on Dec 4 amid heavy US spot Bitcoin ETF outflows ($715.6M on Dec 3 and $535.7M on Dec 4) and post-quantum cryptography warning jitters, with overnight lows near $41,666 before trading around ~$44,000–$45,000 on Dec 5.</td>
+              <td><a href="https://www.ig.com/uk/learn/crypto/bitcoin-crash-two-year-low-encryption-warning" target="_blank" rel="noopener noreferrer">IG</a> / <a href="https://cryptoticker.io/en/metaplanet-drops-100000-btc-target-bitcoin-price-41666/" target="_blank" rel="noopener noreferrer">CryptoTicker</a></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="disclaimer">
+          Prepared for Waleed Omar (+972 51-588-0928). Educational trading framework only—not financial or investment advice. Always verify live quotes, spreads, and risk parameters in your FP Markets platform.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script type="text/javascript" src="./index_files/tv.js.download"></script>
+  <script type="text/javascript">
+    const FIXED_INTERVAL = "30";
+    let currentTheme = "dark";
+    let isPaused = false;
+
+    const PLANS = {
+      t1: {
+        title: "Table 1: US30 Enhanced Liquidity Sweep Plan (30m)",
+        asset: "US30",
+        decimals: 2,
+        basePrice: 50759.66,
+        entry: 50760.00,
+        sl: 50560.00,
+        tp1Mult: 1.0,
+        tp2Mult: 1.5,
+        tp3Mult: 2.5,
+        baseTrust: 42,
+        confirmedYes: false,
+        alertedYes: false,
+        noNote: "<strong>YES requires:</strong> 30m sweep + 30m candle-close reclaim inside range during active US30 session. Currently <strong>NO</strong> (Saturday market closed; reclaim unconfirmed).",
+        yesNote: "<strong>CONFIRMED YES:</strong> 30m sweep &amp; reclaim confirmed. Pop-up trade notification triggered.",
+        reason: "Reference levels use Friday Dec 4 close/range (50,759.66) with equity market closed on Saturday, Dec 5 and live 30m reclaim unconfirmed."
+      },
+      t2: {
+        title: "Table 2: BTC Enhanced Liquidity Sweep Plan (30m)",
+        asset: "BTC",
+        decimals: 1,
+        basePrice: 44623.0,
+        entry: 44000.0,
+        sl: 41500.0,
+        tp1Mult: 1.0,
+        tp2Mult: 1.5,
+        tp3Mult: 2.5,
+        baseTrust: 45,
+        confirmedYes: false,
+        alertedYes: false,
+        noNote: "<strong>YES requires:</strong> 30m sweep below recent low + 30m candle-close reclaim above swept low near entry. Currently <strong>NO</strong> (no fresh 30m sweep/reclaim confirmed).",
+        yesNote: "<strong>CONFIRMED YES:</strong> 30m sweep &amp; reclaim confirmed. Pop-up trade notification triggered.",
+        reason: "Sequential 1.0R / 1.5R / 2.5R target ladder improves structure, but live 30m sweep/reclaim is unconfirmed amid high BTC volatility."
+      },
+      t3: {
+        title: "Table 3: US30 Enhanced Zero-Lag + Support & Demand (30m)",
+        asset: "US30",
+        decimals: 2,
+        basePrice: 50759.66,
+        entry: 50760.00,
+        sl: 50560.00,
+        tp1Mult: 1.0,
+        tp2Mult: 1.5,
+        tp3Mult: 2.5,
+        baseTrust: 43,
+        confirmedYes: false,
+        alertedYes: false,
+        noNote: "<strong>YES requires:</strong> 30m demand/support reaction + 30m candle close above rising Zero-Lag MA. Currently <strong>NO</strong> (market closed Saturday; live slope unconfirmed).",
+        yesNote: "<strong>CONFIRMED YES:</strong> 30m demand + Zero-Lag MA confirmed. Pop-up trade notification triggered.",
+        reason: "Slope + demand zone confluence reduces ZLEMA chop, but Saturday market closure prevents live 30m confirmation."
+      },
+      t4: {
+        title: "Table 4: BTC Enhanced Zero-Lag + Support & Demand (30m)",
+        asset: "BTC",
+        decimals: 1,
+        basePrice: 44623.0,
+        entry: 44000.0,
+        sl: 41500.0,
+        tp1Mult: 1.0,
+        tp2Mult: 1.5,
+        tp3Mult: 2.5,
+        baseTrust: 44,
+        confirmedYes: false,
+        alertedYes: false,
+        noNote: "<strong>YES requires:</strong> 30m demand zone reaction + 30m candle close above rising Zero-Lag MA. Currently <strong>NO</strong> (awaiting 30m demand retest &amp; MA slope alignment).",
+        yesNote: "<strong>CONFIRMED YES:</strong> 30m demand + Zero-Lag MA confirmed. Pop-up trade notification triggered.",
+        reason: "Sequential 1.0R / 1.5R / 2.5R targets and MA-slope filter improve structure, but live 30m trigger is unconfirmed amid high volatility."
+      },
+      t5: {
+        title: "Table 5: US30 VWAP Reclaim & Pullback Plan (30m)",
+        asset: "US30",
+        decimals: 2,
+        basePrice: 50759.66,
+        entry: 50760.00,
+        sl: 50560.00,
+        tp1Mult: 1.0,
+        tp2Mult: 1.5,
+        tp3Mult: 2.5,
+        baseTrust: 41,
+        confirmedYes: false,
+        alertedYes: false,
+        noNote: "<strong>YES requires:</strong> 30m candle close back above VWAP + controlled 30m pullback holding VWAP. Currently <strong>NO</strong> (US30 closed Saturday; no live 30m VWAP pullback).",
+        yesNote: "<strong>CONFIRMED YES:</strong> 30m VWAP reclaim &amp; pullback confirmed. Pop-up trade notification triggered.",
+        reason: "VWAP anchors dynamically to live session volume/price, and US30 is closed on Saturday, Dec 5 with prior close at 50,759.66."
+      },
+      t6: {
+        title: "Table 6: BTC VWAP Reclaim & Pullback Plan (30m)",
+        asset: "BTC",
+        decimals: 1,
+        basePrice: 44623.0,
+        entry: 44000.0,
+        sl: 41500.0,
+        tp1Mult: 1.0,
+        tp2Mult: 1.5,
+        tp3Mult: 2.5,
+        baseTrust: 46,
+        confirmedYes: false,
+        alertedYes: false,
+        noNote: "<strong>YES requires:</strong> 30m candle close back above VWAP + 30m pullback holding VWAP without breakdown. Currently <strong>NO</strong> (no confirmed 30m VWAP pullback trigger).",
+        yesNote: "<strong>CONFIRMED YES:</strong> 30m VWAP reclaim &amp; pullback confirmed. Pop-up trade notification triggered.",
+        reason: "24/7 BTC volume feeds continuous VWAP calculation on Dec 5, but 44,000.0 entry sits below recent ~$44,623 spot without a confirmed 30m VWAP pullback trigger."
+      }
+    };
+
+    function fmtNum(val, decimals) {
+      return Number(val).toLocaleString("en-US", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    }
+
+    function computeTrustBand(score) {
+      if (score >= 75) return "High Trust";
+      if (score >= 50) return "Moderate Trust";
+      if (score >= 30) return "Low Trust";
+      return "Very Low Trust";
+    }
+
+    function triggerTradePopup(id, cfg, tp1, tp2, tp3) {
+      const modal = document.getElementById("trade-popup");
+      const titleEl = document.getElementById("popup-title");
+      const bodyEl = document.getElementById("popup-body");
+
+      titleEl.textContent = `TRADE CONFIRMED (YES): ${cfg.asset} • 30m`;
+      bodyEl.innerHTML = `
+        <div><strong>${cfg.title}</strong></div>
+        <div class="popup-levels">
+          <div><strong>Entry (30m):</strong> ${fmtNum(cfg.entry, cfg.decimals)}</div>
+          <div><strong>SL (30m):</strong> ${fmtNum(cfg.sl, cfg.decimals)}</div>
+          <div><strong>TP1 (1.0R):</strong> ${fmtNum(tp1, cfg.decimals)}</div>
+          <div><strong>TP2 (1.5R):</strong> ${fmtNum(tp2, cfg.decimals)}</div>
+          <div><strong>TP3 (2.5R):</strong> ${fmtNum(tp3, cfg.decimals)}</div>
+        </div>
+        <div>Always verify live quotes, spreads, and risk parameters in your FP Markets platform before placing a trade.</div>
+      `;
+      modal.classList.add("show");
+
+      const toastStack = document.getElementById("toast-stack");
+      const toast = document.createElement("div");
+      toast.className = "toast-card";
+      toast.innerHTML = `
+        <div class="toast-title">TRADE CONFIRMED (YES) — ${cfg.asset} 30m</div>
+        <div>${cfg.title}</div>
+        <div>Entry: <strong>${fmtNum(cfg.entry, cfg.decimals)}</strong> • SL: <strong>${fmtNum(cfg.sl, cfg.decimals)}</strong> • TP1: <strong>${fmtNum(tp1, cfg.decimals)}</strong></div>
+      `;
+      toastStack.appendChild(toast);
+      setTimeout(() => {
+        toast.remove();
+      }, 8000);
+
+      if ("Notification" in window && Notification.permission === "granted") {
+        try {
+          new Notification(`TRADE CONFIRMED (YES): ${cfg.asset} • 30m`, {
+            body: `${cfg.title} | Entry ${fmtNum(cfg.entry, cfg.decimals)} | SL ${fmtNum(cfg.sl, cfg.decimals)} | TP1 ${fmtNum(tp1, cfg.decimals)}`
+          });
+        } catch (err) {
+          // Ignore browser notification errors in restricted contexts
+        }
+      }
+    }
+
+    function setConfirmation(id, isYes) {
+      const cfg = PLANS[id];
+      if (!cfg) return;
+      cfg.confirmedYes = Boolean(isYes);
+      if (!isYes) {
+        cfg.alertedYes = false;
+      }
+      recalculateAll(isYes);
+    }
+
+    async function fetchLivePrices() {
+      const live = { US30: PLANS.t1.basePrice, BTC: PLANS.t2.basePrice };
+      try {
+        const res = await fetch("https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          const p = parseFloat(data.price);
+          if (!Number.isNaN(p) && p > 0) {
+            live.BTC = p;
+          }
+        }
+      } catch (err) {
+        // Fallback to reference price when offline or blocked
+      }
+      return live;
+    }
+
+    async function recalculateAll(forcePopupForConfirmed = false) {
+      const prices = await fetchLivePrices();
+      const now = new Date();
+      const timeStr = now.toTimeString().slice(0, 8);
+
+      Object.entries(PLANS).forEach(([id, cfg]) => {
+        const livePrice = cfg.asset === "BTC" ? prices.BTC : prices.US30;
+        const risk1R = Math.abs(cfg.entry - cfg.sl);
+        const tp1 = cfg.entry + risk1R * cfg.tp1Mult;
+        const tp2 = cfg.entry + risk1R * cfg.tp2Mult;
+        const tp3 = cfg.entry + risk1R * cfg.tp3Mult;
+        const rr1 = risk1R > 0 ? ((tp1 - cfg.entry) / risk1R).toFixed(2) : "0.00";
+        const rr2 = risk1R > 0 ? ((tp2 - cfg.entry) / risk1R).toFixed(2) : "0.00";
+        const rr3 = risk1R > 0 ? ((tp3 - cfg.entry) / risk1R).toFixed(2) : "0.00";
+        const distToEntry = cfg.entry - livePrice;
+        const distPct = livePrice > 0 ? (Math.abs(distToEntry) / livePrice) * 100 : 0;
+
+        const proximityAdj = distPct <= 0.35 ? 3 : distPct <= 1.5 ? 0 : -2;
+        const confirmBonus = cfg.confirmedYes ? 15 : 0;
+        const trustScore = Math.max(0, Math.min(100, cfg.baseTrust + proximityAdj + confirmBonus));
+        const trustBand = computeTrustBand(trustScore);
+
+        const priceLabel = cfg.asset === "BTC" ? `Spot BTC: $${fmtNum(livePrice, cfg.decimals)}` : `Feed Ref: ${fmtNum(livePrice, cfg.decimals)}`;
+        const signedDist = `${distToEntry >= 0 ? "+" : ""}${fmtNum(distToEntry, cfg.decimals)}`;
+
+        const statusTextEl = document.getElementById(`${id}-status-text`);
+        const noteEl = document.getElementById(`${id}-confirm-note`);
+        const decisionEl = document.getElementById(`${id}-decision`);
+        const badgeEl = document.getElementById(`${id}-badge`);
+
+        if (cfg.confirmedYes) {
+          if (statusTextEl) {
+            statusTextEl.className = "opt-yes";
+            statusTextEl.innerHTML = "&#9745; YES (Trade Confirmed)";
+          }
+          if (noteEl) {
+            noteEl.innerHTML = cfg.yesNote;
+          }
+          if (decisionEl) {
+            decisionEl.innerHTML = "<strong>TRADE CONFIRMED (YES)</strong> — verify live 30m execution &amp; risk before entry";
+          }
+          if (badgeEl) {
+            badgeEl.className = "badge badge-trade";
+            badgeEl.textContent = `CONFIRMED: YES • TRUST: ${trustScore} / 100`;
+          }
+          if (forcePopupForConfirmed && !cfg.alertedYes) {
+            cfg.alertedYes = true;
+            triggerTradePopup(id, cfg, tp1, tp2, tp3);
+          }
+        } else {
+          if (statusTextEl) {
+            statusTextEl.className = "opt-no";
+            statusTextEl.innerHTML = "&#9745; NO (Current)";
+          }
+          if (noteEl) {
+            noteEl.innerHTML = cfg.noNote;
+          }
+          if (decisionEl) {
+            decisionEl.innerHTML = "<strong>NO TRADE</strong> (awaiting 30m confirmation trigger)";
+          }
+          if (badgeEl) {
+            badgeEl.className = "badge badge-notrade";
+            badgeEl.textContent = `CONFIRMED: NO • TRUST: ${trustScore} / 100`;
+          }
+        }
+
+        const teleEl = document.getElementById(`${id}-telemetry`);
+        if (teleEl) {
+          teleEl.textContent = `${priceLabel} • Dist to Entry: ${signedDist} • Risk (1R): ${fmtNum(risk1R, cfg.decimals)} • R:R (TP1/TP2/TP3): ${rr1} / ${rr2} / ${rr3}`;
+        }
+
+        const trustLabelEl = document.getElementById(`${id}-trust-label`);
+        if (trustLabelEl) {
+          trustLabelEl.textContent = `${trustScore} / 100 — ${trustBand} (Enhanced Plan)`;
+        }
+
+        const trustBarEl = document.getElementById(`${id}-trust-bar`);
+        if (trustBarEl) {
+          trustBarEl.style.width = `${trustScore}%`;
+        }
+
+        const tp1El = document.getElementById(`${id}-tp1`);
+        if (tp1El) tp1El.textContent = fmtNum(tp1, cfg.decimals);
+        const tp2El = document.getElementById(`${id}-tp2`);
+        if (tp2El) tp2El.textContent = fmtNum(tp2, cfg.decimals);
+        const tp3El = document.getElementById(`${id}-tp3`);
+        if (tp3El) tp3El.textContent = fmtNum(tp3, cfg.decimals);
+      });
+
+      const statusEl = document.getElementById("live-status");
+      if (statusEl) {
+        statusEl.textContent = isPaused
+          ? `5s Calc Engine: Paused • Last Sync: ${timeStr}`
+          : `5s Calc Engine: Active • Last Sync: ${timeStr}`;
+      }
+    }
+
+    function renderCharts() {
+      document.getElementById("tv_us30_container").innerHTML = "";
+      document.getElementById("tv_btc_container").innerHTML = "";
+
+      if (currentTheme === "light") {
+        document.body.classList.add("light-mode");
+      } else {
+        document.body.classList.remove("light-mode");
+      }
+
+      new TradingView.widget({
+        autosize: true,
+        symbol: "FPMARKETS:US30",
+        interval: FIXED_INTERVAL,
+        timezone: "Etc/UTC",
+        theme: currentTheme,
+        style: "1",
+        locale: "en",
+        allow_symbol_change: true,
+        container_id: "tv_us30_container"
+      });
+
+      new TradingView.widget({
+        autosize: true,
+        symbol: "BINANCE:BTCUSDT",
+        interval: FIXED_INTERVAL,
+        timezone: "Etc/UTC",
+        theme: currentTheme,
+        style: "1",
+        locale: "en",
+        allow_symbol_change: true,
+        container_id: "tv_btc_container"
+      });
+    }
+
+    document.getElementById("popup-dismiss").addEventListener("click", () => {
+      document.getElementById("trade-popup").classList.remove("show");
+    });
+
+    document.getElementById("notif-perm-btn").addEventListener("click", async () => {
+      if (!("Notification" in window)) {
+        alert("Browser notifications are not supported in this browser; in-page pop-up alerts are still active.");
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      document.getElementById("notif-perm-btn").textContent = perm === "granted" ? "Browser Alert: ON" : "Enable Browser Alert";
+    });
+
+    document.getElementById("refresh-now").addEventListener("click", () => {
+      recalculateAll(false);
+    });
+
+    document.getElementById("pause-toggle").addEventListener("click", (e) => {
+      isPaused = !isPaused;
+      e.target.textContent = isPaused ? "Resume 5s" : "Pause 5s";
+      recalculateAll(false);
+    });
+
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      currentTheme = currentTheme === "dark" ? "light" : "dark";
+      renderCharts();
+    });
+
+    renderCharts();
+    recalculateAll(false);
+    setInterval(() => {
+      if (!isPaused) {
+        recalculateAll(false);
+      }
+    }, 5000);
+  </script><style>.tradingview-widget-copyright {font-size: 13px !important; line-height: 32px !important; text-align: center !important; vertical-align: middle !important; font-family: -apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif !important; color: #B2B5BE !important;} .tradingview-widget-copyright .blue-text {color: #2962FF !important;} .tradingview-widget-copyright a {text-decoration: none !important; color: #B2B5BE !important;} .tradingview-widget-copyright a:visited {color: #B2B5BE !important;} .tradingview-widget-copyright a:hover .blue-text {color: #1E53E5 !important;} .tradingview-widget-copyright a:active .blue-text {color: #1848CC !important;} .tradingview-widget-copyright a:visited .blue-text {color: #2962FF !important;}</style><style>.tradingview-widget-copyright {font-size: 13px !important; line-height: 32px !important; text-align: center !important; vertical-align: middle !important; font-family: -apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif !important; color: #B2B5BE !important;} .tradingview-widget-copyright .blue-text {color: #2962FF !important;} .tradingview-widget-copyright a {text-decoration: none !important; color: #B2B5BE !important;} .tradingview-widget-copyright a:visited {color: #B2B5BE !important;} .tradingview-widget-copyright a:hover .blue-text {color: #1E53E5 !important;} .tradingview-widget-copyright a:active .blue-text {color: #1848CC !important;} .tradingview-widget-copyright a:visited .blue-text {color: #2962FF !important;}</style>
+
+
+</body></html>
